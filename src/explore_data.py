@@ -23,6 +23,7 @@ def inspect_dataset(name, df):
     print(df.columns)         # Column names
     df.info()                 # Data types and non-null counts
     print(df.isnull().sum())  # Examine missing values in each column
+    print("\n")
 
 
 inspect_dataset("assessments", assessmentsDataFrame)
