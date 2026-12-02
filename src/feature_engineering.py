@@ -1,4 +1,5 @@
 import pandas as pd
+import matplotlib.pyplot as plt
 
 
 # Load datasets
@@ -159,6 +160,15 @@ base_df = pd.merge(
     assessment_features_df,
     on=["code_module", "code_presentation", "id_student"],
     how="left",
+)
+
+assessment_count_columns = [
+    "num_assessments",
+    "num_late_submissions"
+]
+
+base_df[assessment_count_columns] = (
+    base_df[assessment_count_columns].fillna(0)
 )
 
 print("\n")
@@ -342,6 +352,17 @@ print("\n")
 print("Target distribution:")
 print(base_df["at_risk"].value_counts())
 print(base_df["at_risk"].value_counts(normalize=True) * 100)
+
+
+# Visualize target distribution after midterm filtering
+base_df["at_risk"].value_counts().sort_index().plot(kind="bar")
+
+plt.title("Target Distribution After Midterm Filtering")
+plt.xlabel("Student Risk Status")
+plt.ylabel("Number of Student Enrollments")
+plt.xticks([0, 1], ["Not At Risk", "At Risk"], rotation=0)
+plt.tight_layout()
+plt.show()
 
 
 # Save the feature engineered dataset
