@@ -62,5 +62,54 @@ base_df = base_df[((base_df["date_unregistration"] > base_df["midterm_cutoff"]) 
 ]
 # Note: row count has decreased from 32593 to 24592
 
+print("\n")
+print("Base_df:")
 print(base_df.head()) 
-print(base_df.shape)           
+print(base_df.shape) 
+print(base_df.columns) 
+
+
+
+# Analyse each students academic performance up until the midterm cut off date
+
+# Merge assessment datasets to understand the assessments and how the students performed
+assessments_df = pd.merge(
+    studentAssessmentDataFrame,
+    assessmentsDataFrame,
+    on=['id_assessment'],
+    how="left"
+)
+print("\n")
+print("assessments_df after merging with studentAssessmentDataFrame:")
+print(assessments_df.head()) 
+print(assessments_df.shape)           
+print(assessments_df.columns) 
+
+
+
+# Merge base_df with assessments_df to understand which assessments occurred before or on the midterm cutoff date
+assessments_df = pd.merge(
+    base_df[['code_module', 'code_presentation', 'id_student', 'midterm_cutoff']],
+    assessments_df,
+    on=['code_module', 'code_presentation', 'id_student'],
+    how="inner"
+)
+print("\n")
+print("assessments_df after merging with base_df:")
+print(assessments_df.head()) 
+print(assessments_df.shape)           
+print(assessments_df.columns) 
+
+# Filter assessments_df to only include assessments submitted before or on the midterm cutoff date
+assessments_df = assessments_df[assessments_df["date_submitted"] <= assessments_df["midterm_cutoff"]]
+print("\n")
+print("assessments_df after filtering by midterm cutoff:")
+print(assessments_df.head()) 
+print(assessments_df.shape)           
+print(assessments_df.columns) 
+# Assumption: all submitted assessments before or during the midterm cutoff are graded at the time of prediction.
+# In reality, some grades may not have been available when the prediction is made so including it can 
+# reduce the model's reliability in real world scenarios.
+
+
+# Identify late submissions, may be an indication of poor time management or academic difficulty
